@@ -454,6 +454,8 @@ const sections = [
   ]
  }
 ];
+const JIMG = {"133589279":"97/2985331/1.jpg","133683705":"50/7386331/1.jpg","133993366":"66/3399331/1.jpg","134045316":"61/3540431/1.jpg","134066458":"85/4660431/1.jpg","134101234":"43/2101431/1.jpg","134197529":"92/5791431/1.jpg","134342072":"27/0243431/1.jpg","134385507":"70/5583431/1.jpg","134576938":"55/3010031/1.jpg","134792487":"85/049506/1.jpg","134792888":"65/391522/1.jpg","134873853":"35/8378431/1.jpg","134993641":"14/6399431/1.jpg","135164034":"43/0461531/1.jpg","135184657":"75/6481531/1.jpg","135291140":"83/6347431/1.jpg","135443341":"14/3344531/1.jpg","mpg3966275":"00/4439431/1.jpg"};
+const imgOf = p => { if(p.store!=="jumia") return ""; const m=(p.url||"").match(/-([a-z0-9]+)\.html$/); const k=m&&JIMG[m[1]]; return k ? `<img src="https://eg.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/${k}" alt="" loading="lazy">` : ""; };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const link = p => p.store === "jumia"
   ? (p.aff || p.url)
@@ -467,7 +469,7 @@ function render(q = ""){
       <div class="sectionHead"><h2>${sec.title}${sec.note ? ` <small class="note">(${sec.note})</small>` : ""}</h2></div>
       <div class="products">${items.map(p => `
         <article class="product">
-          <div class="productImage" aria-hidden="true">${sec.icon}</div>
+          <div class="productImage" aria-hidden="true">${imgOf(p) || sec.icon}</div>
           <h3 dir="auto">${esc(p.name)}</h3>
           <div class="why">${p.store === "amazon" ? `تقييم أمازون: ${p.rating} ★ (${p.count} تقييم)` : "&nbsp;"}</div>
           <a class="buy buy-${p.store}" href="${link(p)}" rel="sponsored noopener" target="_blank">شاهد على ${STORES[p.store]} ←</a>
