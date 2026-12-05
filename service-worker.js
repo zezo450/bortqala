@@ -1,4 +1,4 @@
-const CACHE_NAME = "bortqala-v3";
+const CACHE_NAME = "bortqala-v4";
 const APP_FILES = [
   "./",
   "./index.html",
